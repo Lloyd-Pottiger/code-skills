@@ -4,11 +4,11 @@ Read only the pattern matching the current task. Adapt node count and review ang
 
 ## Deep Or Large-Scope Review
 
-Establish one stable review target: the target feature/module/responsibility (or commit range used to locate affected responsibilities) plus requirements or design docs. Fan out read-only nodes by distinct risk surface, for example:
+Pin one review scope from the user request (a feature, module, file set, or change range) plus requirements or design docs. Fan out read-only reviewers by distinct risk surface, for example:
 
 ```text
-pin review target (feature/module or change-located responsibilities)
-    |-- first-principles design simplicity and patch-stacking check
+pin review scope -> trace affected responsibilities
+    |-- design simplicity and architecture
     |-- correctness and requirements
     |-- performance, concurrency, and failure modes
     `-- tests, rollout, and operational risk
@@ -18,7 +18,7 @@ pin review target (feature/module or change-located responsibilities)
       optional holistic re-review
 ```
 
-Give all reviewers the complete resulting implementation and requirements with distinct review angles (keep the first-principles design reviewer focused on the end state rather than anchored to diff history). Let the main agent deduplicate findings, verify evidence, and reject false positives. Choose angles from the actual risk surface; do not use a fixed reviewer count. If fixes change the target, create a new review artifact version and re-review affected areas.
+Give every reviewer the pinned scope, the complete affected implementation, and requirements, with distinct review angles—using the scope to understand what the code does while evaluating the end-to-end design. Let the main agent deduplicate findings, verify evidence, and drop false positives. Pick angles from actual risks rather than a fixed reviewer count; if fixes alter the target, version the artifact and re-review affected areas.
 
 ## Parallel Writers
 
